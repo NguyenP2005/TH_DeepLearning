@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chẩn Đoán Bệnh Tiểu Đường | AI System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h2>Hệ Thống Phân Tích <br><span>Nguy Cơ Tiểu Đường</span></h2>
+            <p class="subtitle">Nhập các chỉ số lâm sàng để AI dự đoán kết quả</p>
+        </div>
+
+        <form id="predictionForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-venus-mars"></i> Giới tính</label>
+                    <div class="input-wrapper">
+                        <select id="gender">
+                            <option value="0">Nữ</option>
+                            <option value="1">Nam</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar-days"></i> Tuổi: <span class="badge" id="ageVal">50</span></label>
+                    <input type="range" id="age" min="1" max="100" value="50" class="styled-slider" oninput="document.getElementById('ageVal').innerText = this.value">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-droplet"></i> Bệnh cao huyết áp</label>
+                    <div class="input-wrapper">
+                        <select id="hypertension">
+                            <option value="0">Không mắc bệnh</option>
+                            <option value="1">Đang mắc bệnh</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-heartbeat"></i> Bệnh tim mạch</label>
+                    <div class="input-wrapper">
+                        <select id="heart_disease">
+                            <option value="0">Không mắc bệnh</option>
+                            <option value="1">Đang mắc bệnh</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-smoking"></i> Tiền sử hút thuốc</label>
+                    <div class="input-wrapper">
+                        <select id="smoking_history">
+                            <option value="1">Chưa bao giờ hút</option>
+                            <option value="2">Đã từng hút (Nay đã bỏ)</option>
+                            <option value="3">Đang hút thuốc</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-weight-scale"></i> Chỉ số BMI</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="bmi" step="0.1" value="25.0" placeholder="VD: 22.5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-vial"></i> Chỉ số HbA1c (%)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="HbA1c_level" step="0.1" value="5.5" placeholder="VD: 5.5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-cubes-stacked"></i> Đường huyết (Glucose)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="blood_glucose_level" value="100" placeholder="VD: 100" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <i class="fa-solid fa-microchip"></i> Phân Tích Dữ Liệu
+            </button>
+        </form>
+
+        <div id="resultBox" class="result-box hidden">
+            <div class="result-icon">
+                <i id="statusIcon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="resultText"></h3>
+            <p>Độ tin cậy(Xác suất): <span id="probText" class="highlight-prob"></span>%</p>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

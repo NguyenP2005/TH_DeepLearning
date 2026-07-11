@@ -1,0 +1,225 @@
+/* Reset cơ bản và thiết lập font */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0ebff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #334155;
+}
+
+/* Container chính */
+.container {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0,0,0,0.03);
+    width: 100%;
+    max-width: 750px; /* Mở rộng để chứa 2 cột */
+}
+
+/* Phần Header */
+.header-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.icon-wrapper {
+    background: #eff6ff;
+    color: #2563eb;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin: 0 auto 15px auto;
+}
+
+.header-section h2 {
+    font-size: 24px;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+.header-section h2 span {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Form Lưới (Grid) */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+label i {
+    color: #3b82f6;
+}
+
+/* Styling cho các ô nhập liệu */
+.input-wrapper input, 
+.input-wrapper select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    font-family: inherit;
+    font-size: 14px;
+    color: #334155;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-wrapper input:focus, 
+.input-wrapper select:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Styling cho thanh trượt (Slider) */
+.badge {
+    background: #2563eb;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.styled-slider {
+    width: 100%;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+/* Nút bấm (Button) */
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Bảng Kết Quả */
+.result-box {
+    margin-top: 30px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    font-weight: 500;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none;
+}
+
+.result-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.result-box h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.highlight-prob {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* Trạng thái nguy hiểm (Màu đỏ) */
+.danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+.danger .result-icon { color: #dc2626; }
+
+/* Trạng thái an toàn (Màu xanh) */
+.safe {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+.safe .result-icon { color: #16a34a; }
+
+/* Responsive cho điện thoại */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 25px;
+    }
+}
